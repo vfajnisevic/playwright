@@ -25,6 +25,17 @@ test.describe('Inforce PAS Tests', () => {
         const usernameField = await page.locator(loginPage.selectors.usernameField);
         await expect(usernameField).toBeVisible();
 
+        // Verify that the continue button is visible
+        const continueButton = await page.locator(loginPage.selectors.continueButton);
+        await expect(continueButton).toBeVisible();
+
+        // Login with the username from the test data
+        await loginPage.enterUsername(username);
+        await expect(usernameField).toHaveValue(username);
+
+        // Click the continue button
+        await loginPage.clickContinueButton();
+
     });
 
 });
