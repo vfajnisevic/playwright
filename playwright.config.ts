@@ -35,10 +35,18 @@ export default defineConfig({
   /* Configure projects for major browsers */
   projects: [
     {
-      name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      name: 'setup',
+      testMatch: /auth\.setup\.ts/
     },
-
+    {
+      name: 'chromium',
+      testMatch: /.*\.spec\.ts/,
+      use: { 
+        ...devices['Desktop Chrome'],
+        storageState: 'playwright/.auth/user.json'
+       },
+       dependencies: ['setup']
+    },
     {
       name: 'firefox',
       use: { ...devices['Desktop Firefox'] },
@@ -76,4 +84,7 @@ export default defineConfig({
   //   url: 'http://localhost:3000',
   //   reuseExistingServer: !process.env.CI,
   // },
+
+  timeout: 50_000,
+  expect: { timeout: 5_000 }
 });

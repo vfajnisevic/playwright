@@ -1,3 +1,92 @@
 {
-    "username": "testuser"
+    "username": "testuser",
+    "testData": {
+        "QuoteRegistration1": {
+            "LineOfBusiness": "HO",
+            "State": "CA",
+            "Market": "ADMITTED",
+            "EffectiveDate": "01/01/2027",
+            "Agency": "CPA",
+            "Producer": "PRD-005",
+            "SubmissionType": "New Business"
+        },
+        "QuoteRegistration2": {
+            "LineOfBusiness": "AUTO",
+            "State": "OH",
+            "Market": "NON_ADMITTED_SURPLUS_LINES",
+            "EffectiveDate": "02/02/2027",
+            "Agency": "NIG",
+            "Producer": "PRD-004",
+            "SubmissionType": "Converted Renewal",
+            "ConversionRenewalDetails": "PRIOR_CARRIER",
+            "PreviousCarrierName": "John Doe",
+            "PreviousPolicyNumber": "941"
+        },
+        "Customer1": {
+            "Prefix": "MR",
+            "Firstname": "John",
+            "MiddleName": "",
+            "LastName": "Doe",
+            "Email": "john@doe.io",
+            "PhoneNumber": "123 123-1234",
+            "DateOfBirth": "04/09/2001",
+            "SSN": "123-12-1234",
+            "AddressLine": "969 Stone Canyon Rd",
+            "ZIP": "90077",
+            "City": "Los Angeles"
+        },
+        "PolicyInformation": {
+            "EffectiveDate": "2027-03-03",
+            "--ExpiryDate": "2027-09-09",
+            "Term": "Short Term",
+            "BillingMethod": "DIRECT_BILLED",
+            "PriorInsuranceContinuity": "CONTINUOUS",
+            "ContinuousInsuredMonths": "5",
+            "Type": "individual",
+            "AdditionalInsured": {
+                "AdditionalFirstname": "Mary",
+                "AdditionalLastname": "Jane",
+                "AdditionalDateOfBirth": "09/04/2001",
+                "AdditionalType": "business"
+            },
+            "Eligibility": {
+                "ChildOrDayCare": "No",
+                "UndergroundOilOrStorageTanks": "No",
+                "RentedMoreThan10Weeks": "No",
+                "ResidenceVacant": "No",
+                "AnimalsOrPets": "Yes"
+            }
+        },
+        "PropertyDetails": {
+            "OccupancyType": "primary",
+            "YearBuilt": "2012",
+            "ConstructionType": "Brick Veneer",
+            "RoofYear": "2013",
+            "ResidenceUnderConstruction": "No",
+            "CustomerLivedForLessThan3Years": "No",
+            "AddressLine": "969 Stone Canyon Rd",
+            "City": "Los Angeles",
+            "State": "CA",
+            "ZipCode": "90077",
+            "ProtectionClass": "1"
+        },
+        "PerilsAndDeductible": {
+            "AllPerilsDeductible": "1000",
+            "WindstormHailDeductible": "PCT_1"
+        },
+        "CoveragesAndOptions": {
+            "ReplacementCost": "10000",
+            "Contents": "7500",
+            "LossOfUse": "3000",
+            "OtherStructures": "1000",
+            "Liability": "300000",
+            "MedicalPayments": "2000"
+        },
+        "UnderwriterReview": {
+            "Approved": "Application reviewed. Income, employment, credit history, and financial documents have been verified. Applicant meets the underwriting criteria. Recommend approval.",
+            "HighRisk": "Applicant demonstrates a high debt-to-income ratio and recent late payment history. Further financial assessment is recommended before proceeding.",
+            "Declined": "After reviewing the submitted documentation and financial profile, the application does not meet the required underwriting guidelines. Recommend declining based on documented eligibility criteria.",
+            "FurtherReview": "Discrepancies identified between the declared income and supporting financial documentation. Additional verification and clarification are required before proceeding."      
+        }
+    }
 }

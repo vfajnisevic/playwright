@@ -1,12 +1,17 @@
 /* BASE PAGE CLASS THAT PROVIDES COMMON FUNCTIONALITY FOR ALL PAGES */
 
 import { Locator, Page } from '@playwright/test';
+import dotenv from 'dotenv';
+import path from 'path';
+
+dotenv.config({ path: path.resolve(__dirname, '../../.env') }); // Load environment variables from .env file
 
 export class BasePage {
     
     // Define variables for BasePage class
     private page: Page;
-    private static baseUrl: string = 'https://pas-six.vercel.app';
+    public static baseUrl: string = process.env.BASE_URL || 'http://localhost:3000';
+    public static inforcePASURL: string = process.env.INFORCEPAS_URL || 'http://localhost:3000';
 
     // Constructor for BasePage class
     public constructor(page: Page) {
@@ -19,13 +24,20 @@ export class BasePage {
     }
 
     public async waitForLoadState(): Promise<void> {
-        await this.page.waitForLoadState('networkidle');
+        await this.page.waitForLoadState('domcontentloaded'); //load, networkidle
     }
 
     private async waitForSelector(selector: string, time: number): Promise<void> {
 
-        // Wait for the element to be visible and clickable
+        // Wait for the selector to be visible and clickable
         await this.page.waitForSelector(selector, { state: 'visible', timeout: time });
+    }
+
+    public async waitForElement(selector: string, options = {}): Promise<Locator> {
+        
+        const locator: Locator = this.page.locator(selector);
+        await locator.waitFor({ state: 'visible', ...options});
+        return locator;
     }
 
     public async clickElement(selector: string) {
@@ -39,8 +51,8 @@ export class BasePage {
 
     public async typeText(selector: string, text: string) {
 
-        // Wait for element (timeout: 2s) to be visible and clickable
-        await this.waitForSelector(selector, 2000);
+        // Wait for element (timeout: 1s) to be visible and clickable
+        await this.waitForSelector(selector, 1000);
 
         // Clear the field before typing
         await this.page.fill(selector, '');
