@@ -1,20 +1,8 @@
-import { test, expect, Locator } from '@playwright/test';
-import { InforcePASPage } from '../pages/home/InforcePASPage.ts';
-import { WelcomePage } from '../pages/home/WelcomePage.ts';
-import { BasePage } from '../pages/base/BasePage.ts';
-
 import testData from '../test-data/TestData.json';
-import { HomePage } from '../pages/home/HomePage.ts';
-import { QuoteRegistrationPage } from '../pages/home/registration/QuoteRegistrationPage.ts';
-import { CustomerRegistrationPage } from '../pages/home/registration/CustomerRegistrationPage.ts';
-import { PolicyInformationRegistrationPage } from '../pages/home/registration/PolicyInformationRegistrationPage.ts';
-import { PropertiesRegistrationPage } from '../pages/home/registration/PropertiesRegistrationPage.ts';
-import { PropertyDetailsRegistrationPage } from '../pages/home/registration/PropertyDetailsRegistrationPage.ts';
-import { PerilsDeductiblesRegistrationPage } from '../pages/home/registration/PerilsDeductiblesRegistrationPage.ts';
-import { CoverageOptionsRegistrationPage } from '../pages/home/registration/CoveragesOptionsRegistrationPage.ts';
-import { ClaimsRegistrationPage } from '../pages/home/registration/ClaimsRegistrationPage.ts';
-import { PolicyReportsRegistrationPage } from '../pages/home/registration/PolicyReportsRegistrationPage.ts';
-import { UnderwriterReviewRegistrationPage } from '../pages/home/registration/UnderwriterReviewRegistrationPage.ts';
+
+// import { test, expect } from '@playwright/test';
+import { test, expect } from '../fixtures/page-fixtures.ts';
+import { BasePage } from '../pages/base/BasePage.ts';
 
 /* TESTS */
 test.describe('Inforce PAS Test', () => {
@@ -22,10 +10,7 @@ test.describe('Inforce PAS Test', () => {
     const username = testData.username;
 
     // Before each Test - Login as testuser on Inforce PAS
-    test.beforeEach('Inforce PAS Login Page', async ({ page }) => {
-
-        // Initialize Inforce PAS Login Page
-        const inforcePASPage = new InforcePASPage(page);
+    test.beforeEach('Inforce PAS Login Page', async ({ inforcePASPage, page }) => {
 
         console.log('Login as: ', username);
         
@@ -50,10 +35,7 @@ test.describe('Inforce PAS Test', () => {
     });
 
     // Test 1 - Welcome Page
-    test('Welcome Page Test', async ({ page }) => {
-
-        // Initialize the WelcomePage
-        const welcomePage = new WelcomePage(page);
+    test('Welcome Page Test', async ({ welcomePage }) => {
 
         // Verify that all elements are visible
         for (const role in welcomePage.selectors) {
@@ -64,11 +46,7 @@ test.describe('Inforce PAS Test', () => {
     });
 
     // Test 2 - Agent Home Page Test
-    test('Agent Home Page Test', async ({ page }) => {
-
-        // Initialize page objects
-        const welcomePage = new WelcomePage(page);
-        const homePage = new HomePage(page);
+    test('Agent Home Page Test', async ({ welcomePage, homePage }) => {
 
         // Log in as Agent Role
         await welcomePage.loginAsRole('agent');
@@ -89,21 +67,21 @@ test.describe('Inforce PAS Test', () => {
 
     });
 
-    test('Test Registration processes', async ({page}) => {
-        
-        // Initialize page objects
-        const welcomePage = new WelcomePage(page);
-        const homePage = new HomePage(page);
-        const quoteRegistration = new QuoteRegistrationPage(page);
-        const customerRegistration = new CustomerRegistrationPage(page);
-        const policyInformation = new PolicyInformationRegistrationPage(page);
-        const properties = new PropertiesRegistrationPage(page);
-        const propertyDetails = new PropertyDetailsRegistrationPage(page);
-        const perilsDeductible = new PerilsDeductiblesRegistrationPage(page);
-        const coveragesOptions = new CoverageOptionsRegistrationPage(page);
-        const claims = new ClaimsRegistrationPage(page);
-        const policyReports = new PolicyReportsRegistrationPage(page);
-        const underwriterReview = new UnderwriterReviewRegistrationPage(page);
+    test('Test Registration processes', async ({
+        page,
+        welcomePage,
+        homePage,
+        quoteRegistration,
+        customerRegistration,
+        policyInformation,
+        properties,
+        propertyDetails,
+        perilsDeductible,
+        coveragesOptions,
+        claims,
+        policyReports,
+        underwriterReview
+    }) => {
 
         // Get to the Agent Role Home Page
         await welcomePage.loginAsRole('agent');
@@ -315,7 +293,7 @@ test.describe('Inforce PAS Test', () => {
         await expect(underwriterReview.reviewAndApproveMessage).toBeVisible();
     });
 
-    test.afterEach(async ({ page }, testInfo) => {
+    test.afterEach(async ({ }, testInfo) => {
         console.log(`${testInfo.title}: ${testInfo.status}`);
     });
 
