@@ -18,6 +18,8 @@ npx playwright test auth.setup.ts --project=setup
 npx playwright test
 npx playwright test --ui # Run Playwright in UI Mode
 npx playwright test --project=chromium # Run Playwright Tests only for Chromium
+npx playwright test --grep @smoke # Run only Smoke tests
+npx playwright test --grep-invert @smoke # Run regression tests excluding smoke tests
 ```
 
 ### Auth tests

@@ -4,7 +4,7 @@ import testData from '../test-data/TestData.json';
 import { test, expect } from '../fixtures/page-fixtures.ts';
 import { BasePage } from '../pages/base/BasePage.ts';
 
-/* TESTS */
+/* E2E TESTS */
 test.describe('Inforce PAS Test', () => {
 
     const username = testData.username;
